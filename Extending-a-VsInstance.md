@@ -238,7 +238,7 @@ or chain customizations as you would with the default `VsInstanceBuilder` type
 CSharpVsInstanceBuilder.Default.WithEditor(i => new EditorEx(i)).WithCSharp(i => new CSharpEx(i));
 ```
 
-### Returning Data
+### Transferring Remote Data
 
 When developing *Feature Components*, it is important to note that you cannot simply return types that are retrieved from Visual Studio across the process boundary. All types that are returned from `InProcComponent` members must be marked as `[Serializable]`, and must **not** hold references to objects that were retrieved inside the Visual Studio process. As such, when you want to return a complex object from Visual Studio containing multiple properties, your best bet is to simply define a simple POCO object that holds the primitive values from the original remote object.
 
@@ -271,3 +271,25 @@ class Expression
     }
 }
 ```
+
+Similarly, any values you wish to pass *to* Visual Studio should also be marked as `[Serializable]`, or can alternatively be extracted from a non-serializable object via your `OutOfProcComponent`'s intermediate method
+
+```c#
+class CSharp : OutOfProcComponent<CSharpInternal>
+{
+    public void AddPackage(Package package)
+    {
+        InProc.AddPackage(package.Name, package.Path);
+    }
+}
+
+class CSharpInternal : InProcComponent
+{
+    public void AddPackage(string name, string path)
+    {
+        ...
+    }
+}
+```
+
+The .NET runtime will not always give you a clear error when you accidentally return a non-serializable type across the process boundary, so please keep this in mind when performing inter-process communication.
