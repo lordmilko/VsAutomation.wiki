@@ -8,6 +8,7 @@
     * [Hardcoded](#hardcoded)
     * [Custom Builder](#custom-builder)
 * [IPC Data Transfer](#ipc-data-transfer)
+* [Debugging](#debugging)
 
 ### Overview
 
@@ -293,3 +294,13 @@ class CSharpInternal : InProcComponent
 ```
 
 The .NET runtime will not always give you a clear error when you accidentally pass a non-serializable type across the process boundary, so please keep this in mind when performing inter-process communication.
+
+### Debugging
+
+When developing VsAutomation extensions in Visual Studio, sometimes you may need to debug your `InProcComponent` inside the remote Visual Studio process your application spawned. VsAutomation can automatically attach *your* instance of Visual Studio to the *remote* instance by specifying the `VsInstanceOptions.Debugger` property to `true`.
+
+```c#
+var instance = VsInstanceProvider.Create(d => d.WithDebugger());
+```
+
+VsAutomation will only attach a debugger to the remote Visual Studio instance when it detects that the process that it is running under is *also* being debugged as well (i.e. if you simply *run* a unit test that utilized VsAutomation instead of debugging it, the debugger will not actually be attached). VsAutomation will automatically disconnect your Visual Studio instance from the remote Visual Studio instance when the `Close()` or `Dispose()` methods of the `VsInstance` object are called.
