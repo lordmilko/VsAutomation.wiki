@@ -7,7 +7,7 @@
 * [Injecting New Features](#injecting-new-features)
     * [Hardcoded](#hardcoded)
     * [Custom Builder](#custom-builder)
-* [Returning Data](#returning-data)
+* [IPC Data Transfer](#ipc-data-transfer)
 
 ### Overview
 
@@ -238,7 +238,7 @@ or chain customizations as you would with the default `VsInstanceBuilder` type
 CSharpVsInstanceBuilder.Default.WithEditor(i => new EditorEx(i)).WithCSharp(i => new CSharpEx(i));
 ```
 
-### Transferring Remote Data
+### IPC Data Transfer
 
 When developing *Feature Components*, it is important to note that you cannot simply return types that are retrieved from Visual Studio across the process boundary. All types that are returned from `InProcComponent` members must be marked as `[Serializable]`, and must **not** hold references to objects that were retrieved inside the Visual Studio process. As such, when you want to return a complex object from Visual Studio containing multiple properties, your best bet is to simply define a simple POCO object that holds the primitive values from the original remote object.
 
