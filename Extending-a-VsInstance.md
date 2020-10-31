@@ -297,7 +297,7 @@ The .NET runtime will not always give you a clear error when you accidentally pa
 
 ### Debugging
 
-When developing VsAutomation extensions in Visual Studio, sometimes you may need to debug your `InProcComponent` inside the remote Visual Studio process your application spawned. VsAutomation can automatically attach *your* instance of Visual Studio to the *remote* instance by specifying the `VsInstanceOptions.Debugger` property to `true`.
+When developing VsAutomation extensions in Visual Studio, sometimes you may need to debug your `InProcComponent` inside the remote Visual Studio process your application spawned. VsAutomation can automatically attach *your* instance of Visual Studio to the *remote* instance by specifying the `VsInstanceOptions.Debugger` property to `true`, thereby allowing you to step breakpoints and step through your `InProcComponent` code.
 
 ```c#
 var instance = VsInstanceProvider.Create(d => d.WithDebugger());
