@@ -11,7 +11,7 @@ VsAutomation provides a highly extensible interface for spawning and customizing
 
 | Name                   | Description                                                                                                              |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `IVsTypeFactory`       | Responsible for actually creating the instances of many of the object types described in this table for use by the `VsInstanceProvider` to create a running `VsInstance`. |
+| `IVsTypeFactory`       | Responsible for actually creating the instances of many of the object types described in this article for use by the `VsInstanceProvider` to create a running `VsInstance`. |
 | `VsTypeFactory`        | Represents the default implementation of an `IVsTypeFactory` for spawning the `VsInstallation`, `VsHost`, `VsInstance`, `IPCServerManager` and `VsInstanceOptions` objects required by VsAutomation to manipulate an instance of Visual Studio |
 | `IVsInstanceBuilder`   | Represents a type that facilitates building a custom `VsInstance` with enhanced capabilities
 | `VsInstanceBuilder`    | Represents a type that provides a fluent interface for building a custom `VsInstance` that modifies and extends the default feature sets included with the standard `VsInstance` type
