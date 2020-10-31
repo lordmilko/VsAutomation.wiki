@@ -272,7 +272,7 @@ class Expression
 }
 ```
 
-Similarly, any values you wish to pass *to* Visual Studio should also be marked as `[Serializable]`, or can alternatively be extracted from a non-serializable object via your `OutOfProcComponent`'s intermediate method
+Similarly, any values you wish to pass *to* Visual Studio should also be marked as `[Serializable]`, or can alternatively be extracted from a non-serializable object via the external interface method your `OutOfProcComponent` provides over the `InProcComponent` method
 
 ```c#
 class CSharp : OutOfProcComponent<CSharpInternal>
