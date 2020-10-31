@@ -1,3 +1,14 @@
+### Contents
+* [Overview](#overview)
+* [InProcComponent](#inproccomponent)
+* [OutOfProcComponent](#outofproccomponent)
+* [Writing Methods](#writing-methods)
+* [Modifying Existing Features](#modifying-existing-features)
+* [Injecting New Features](#injecting-new-features)
+    * [Hardcoded](#hardcoded)
+    * [Custom Builder](#custom-builder)
+* [Returning Data](#returning-data)
+
 ### Overview
 
 VsAutomation provides programmatic access to various aspects of Visual Studio via the use of *Feature Components*, which VsAutomation provides to you as members of the `VsInstance` type
@@ -185,7 +196,7 @@ var instance = VsInstanceProvider.Create<CSharpVsInstance>(d => d.WithInstanceBu
 or chain customizations as you would with the default `VsInstanceBuilder` type
 
 ```c#
-var builder = CSharpVsInstanceBuilder.Default.WithEditor(i => new EditorEx(i)).WithCSharp(i => new CSharpEx(i));
+CSharpVsInstanceBuilder.Default.WithEditor(i => new EditorEx(i)).WithCSharp(i => new CSharpEx(i));
 ```
 
 ### Returning Data
