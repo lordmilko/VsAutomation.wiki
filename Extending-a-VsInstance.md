@@ -118,7 +118,7 @@ Note that since by default `VsInstanceProvider.Create` returns a value of type `
 
 ### Injecting New Features
 
-Suppose you want to achieve some functionality pertaining to *solutions*, but you find that the default `Solution` type does not implement this functionality. You can implement this functionality yourself by creating a type that both derives from *Solution* that implements the functionality, as well as a type that derives from *VsInstance* that overrides the default *Solution* property to cast it to the type of your custom implementation.
+Suppose you want to achieve some functionality pertaining to *solutions*, but you find that the default `Solution` type does not implement this functionality. You can implement this functionality yourself by creating a type that both derives from `Solution` that implements the functionality, as well as a type that derives from `VsInstance` that overrides the default *Solution* property to cast it to the type of your custom implementation.
 
 ```c#
 class SolutionEx : Solution
