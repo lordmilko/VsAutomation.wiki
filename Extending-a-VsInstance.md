@@ -27,7 +27,7 @@ An `InProcComponent` represents the code of your feature that executes *inside* 
 
 ### InProcComponent
 
-An `InProcComponent` is defined by creating a new type derived from `InProcComponent` decorated with the `[InProcComponent]` attribute that contains a static instance creation method.
+An `InProcComponent` is defined by creating a new type derived from `InProcComponent` decorated with the `[InProcComponent]` attribute, containing a static method that creates an instance of the component.
 
 ```c#
 [InProcComponent]
@@ -39,9 +39,17 @@ class SolutionInternal : InProcComponent
 
 The `[InProcComponent]` attribute defines the name of the static method that will create an instance of the type. By default, this value is `Create`, however in cases where you are extending an existing `InProcComponent` that already defines a static initialization method, you can utilize this attribute to specify an alternate static method that you've defined in your deriving type.
 
+```c#
+[InProcComponent("CreateEx")]
+class SolutionEx : Solution
+{
+    public static SolutionEx CreateEx() => new SolutionEx();
+}
+```
+
 ### OutOfProcComponent
 
-An `OutOfProcComponent` is defined by declaring a type that derives from `OutOfProcComponent<T>` where `T` is the type of the `InProcComponent` you created above, with a constructor that passes a `VsInstance` to the `OutOfProcComponent<T>` constructor.
+An `OutOfProcComponent` is defined by declaring a type that derives from `OutOfProcComponent<T>` where `T` is the type of the `InProcComponent` you created above, with a constructor that passes a `VsInstance` to the base `OutOfProcComponent<T>` constructor.
 
 ```c#
 class Solution : OutOfProcComponent<SolutionInternal>
@@ -54,7 +62,7 @@ class Solution : OutOfProcComponent<SolutionInternal>
 
 ### Writing Methods
 
-Once you have defined your `InProcComponent` and `OutOfProcComponent` types, you are free to begin adding methods that achieve the functionality you desire.
+Once you have defined your `InProcComponent` and `OutOfProcComponent` types, you are free to begin adding methods that achieve the functionality you desire. VsAutomation provides a number of utility methods for performing actions on the UI thread, JTF, DTE or with services returned from the `GlobalProvider` that you'd normally interface with when writing a Visual Studio extension.
 
 ```c#
 class Solution : OutOfProcComponent<SolutionInternal>
@@ -77,9 +85,9 @@ class SolutionInternal : InProcComponent
 
 ### Modifying Existing Features
 
-When modifying the functionality of an existing *Feature Component*, as there are no methods to expose it is sufficient to simply utilize the default `VsInstance` type, but instructing `VsInstance to create the *Feature Component* from your custom type, as opposed to the default types defined by VsAutomation.
+All API methods that are exposed from VsAutomation components are marked as `virtual`, allowing you to override them in a derived class. This allows you to modify the behavior of existing functionality VsAutomation implements, if you find it does not suit your liking.
 
-Suppose you don't like the current behavior of the `Solution.IsOpen()` method, and you would prefer `IsOpen()` always returns `False`. You could achieve this as follows
+For example, suppose you don't like the current behavior of the `Solution.IsOpen()` method, and you would prefer `IsOpen()` always returns `False`. You could achieve this as follows
 
 ```c#
 class SolutionEx : Solution
@@ -106,9 +114,40 @@ var factoryBuilder = VsTypeFactoryBuilder.Default.WithInstanceBuilder(instanceBu
 var instance = VsInstanceProvider.Create(factoryBuilder);
 ```
 
+Note that since by default `VsInstanceProvider.Create` returns a value of type `VsInstance`. , properties like `Solution` on `VsInstance` objects will always be `Solution`, not `SolutionEx`, `Solution2`, or whatever custom solution implementation you may provide. As such, if you are attempting to add *additional* methods to an existing feature component, to avoid having to cast to the correct object type everywhere you will likely be better off defining a custom `VsInstance` that does the cast for you. For more information on creating derived `VsInstance` types, please see the following section below.
+
 ### Injecting New Features
 
-Suppose you wanted to implement functionality specific to managing C# projects, however you find that - as a general purpose library - VsAutomation does not actually implement such behavior. You can potentially implement a new `CSharp` / `CSharpInternal` feature deriving from `OutOfProcComponent` and `InProcComponent` respectively, but you have no way to make that feature property show up on the `VsInstance` type returned from `VsInstanceProvider.Create`.
+Suppose you want to achieve some functionality pertaining to *solutions*, but you find that the default `Solution` type does not implement this functionality. You can implement this functionality yourself by creating a type that both derives from *Solution* that implements the functionality, as well as a type that derives from *VsInstance* that overrides the default *Solution* property to cast it to the type of your custom implementation.
+
+```c#
+class SolutionEx : Solution
+{
+    public void Foo()
+    {
+        ...
+    }
+}
+
+class VsInstanceEx : VsInstance
+{
+    public new SolutionEx Solution => (SolutionEx) base.Solution;
+
+    protected internal VsInstanceEx(VsHost host, IVsInstanceBuilder builder) : base(host, builder)
+    {
+    }
+}
+```
+
+You can then create a `VsInstanceEx` object as follows
+
+```c#
+var instance = VsInstanceProvider.Create<VsInstanceEx>(d => d.WithInstanceBuilder(ib => ib.WithInitializer((h, b) => new VsInstanceEx(h, b)).WithSolution(i => new SolutionEx(i))));
+
+instance.Solution.Foo();
+```
+
+Say however that, rather than modifying an existing feature component, you want to implement a brand new feature containing functionality specific to managing C# projects. As VsAutomation is a general purpose library that does not include functionality specific to any particular programming language, if you want to do things like programmatically add NuGet packages to projects you will have to implement this yourself. You can potentially implement a new `CSharp` / `CSharpInternal` feature deriving from `OutOfProcComponent` and `InProcComponent` respectively, but you have no way to make that feature property show up on the `VsInstance` type returned from `VsInstanceProvider.Create`.
 
 In order to get this new `CSharp` feature to appear, you will need to create a *new* `VsInstance* type that includes your `CSharp` feature. Depending on how fancy you want to get, there are a couple of ways to do this.
 
