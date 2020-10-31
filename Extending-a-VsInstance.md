@@ -292,4 +292,4 @@ class CSharpInternal : InProcComponent
 }
 ```
 
-The .NET runtime will not always give you a clear error when you accidentally return a non-serializable type across the process boundary, so please keep this in mind when performing inter-process communication.
+The .NET runtime will not always give you a clear error when you accidentally pass a non-serializable type across the process boundary, so please keep this in mind when performing inter-process communication.
