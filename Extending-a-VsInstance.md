@@ -250,11 +250,14 @@ class Expression
 {
     public string Name { get; }
 
+    //ERROR: EnvDTE.Expression is not [Serializable]
     public EnvDTE.Expression Expression { get; }
 
     public Expression(EnvDTE.Expression expression)
     {
         Name = expression.Name
+
+        //ERROR: EnvDTE.Expression is not [Serializable]
         Expression = expression;
     }
 }
