@@ -115,7 +115,7 @@ var factoryBuilder = VsTypeFactoryBuilder.Default.WithInstanceBuilder(instanceBu
 var instance = VsInstanceProvider.Create(factoryBuilder);
 ```
 
-Note that since by default `VsInstanceProvider.Create` returns a value of type `VsInstance`, properties like `Solution` on `VsInstance` objects will always be `Solution`, not `SolutionEx`, `Solution2`, or whatever custom solution implementation you may provide. As such, if you are attempting to add *additional* methods to an existing feature component, to avoid having to cast to the correct object type everywhere you will likely be better off defining a custom `VsInstance` that does the cast for you. For more information on creating derived `VsInstance` types, please see the following section below.
+Note that since by default `VsInstanceProvider.Create` returns a value of type `VsInstance`, properties like `Solution` on `VsInstance` objects will always typed as the base type `Solution`, not `SolutionEx`, `Solution2`, or whatever custom solution implementation you may provide. As such, if you are attempting to add *additional* methods to an existing feature component, to avoid having to cast to the correct object type everywhere you will likely be better off defining a custom `VsInstance` that does the cast for you. For more information on creating derived `VsInstance` types, please see the following section below.
 
 ### Injecting New Features
 
