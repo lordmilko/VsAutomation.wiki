@@ -97,7 +97,7 @@ class SolutionEx : Solution
 }
 ```
 
-To instruct `VsInstanceProvider` to create a `VsInstance` utilizing your custom `SolutionEx` type, instead of the default `Solution` type, you can create a custom `VsTypeFactoryBuilder` that utilizes a custom `VsInstance` builder that defines a custom expression for creating a `Solution` object
+To instruct `VsInstanceProvider` to create a `VsInstance` utilizing your custom `SolutionEx` type, instead of the default `Solution` type, you can create a custom `VsTypeFactoryBuilder` that utilizes a custom `VsInstanceBuilder` that defines a custom expression for creating a `Solution` object
 
 ```C#
 //Create a VsInstance whose Solution property is actually a SolutionEx object (shorthand)
