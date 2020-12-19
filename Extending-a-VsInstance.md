@@ -34,7 +34,12 @@ An `InProcComponent` is defined by creating a new type derived from `InProcCompo
 [InProcComponent]
 class SolutionInternal : InProcComponent
 {
-    public static SolutionInternal Create() => new SolutionInternal();
+    public static SolutionInternal Create(VisualStudioInternal instance) => new SolutionInternal(instance);
+
+    protected SolutionInternal(VisualStudioInternal instance) : base(instance)
+    {
+        instance.Solution = this;
+    }
 }
 ```
 
@@ -42,9 +47,74 @@ The `[InProcComponent]` attribute defines the name of the static method that wil
 
 ```c#
 [InProcComponent("CreateEx")]
-class SolutionEx : Solution
+class SolutionEx : SolutionInternal
 {
-    public static SolutionEx CreateEx() => new SolutionEx();
+    public static SolutionEx CreateEx(VisualStudioInternal instance) => new SolutionEx(instance);
+
+    protected SolutionEx(VisualStudioInternal instance) : base(instance)
+    {
+    }
+}
+```
+
+In order access existing `InProcComponent` objects across feature categories, a reference to each object should be stored in the common `VisualStudioInternal` of the `VsInstance` from the constructor of each component. When overriding an existing component, the base type's existing constructor will already do this. When implementing a new component however, if you wish to provide access to your component across object instances, you can either create a new component on demand as required or create a custom implementation of `VisualStudioInternal` that contains your new member
+
+```c#
+//Create a new instance of your InProcComponent in each class you need to use it in manually
+[InProcComponent]
+public class FooInternal : InProcComponent
+{
+    private BarInternal Bar = new BarInternal();
+}
+```
+```c#
+//Implement a custom VisualStudioInternal implementation that provides access to your component
+
+public class VsInstanceEx : VsInstance
+{
+    ...
+
+    //Instruct the VsInstance to create the VisualStudioInternal instance from a custom type
+    protected override VisualStudioInternal CreateVisualStudioInternal() =>
+        CreateVisualStudioInternal<VisualStudioInternalEx>();
+}
+
+[InProcComponent("CreateEx")]
+public class VisualStudioInternalEx : VisualStudioInternal
+{
+    public VisualStudioInternalEx CreateEx() => new VisualStudioInternalEx();
+
+    //Add additional members to the VisualStudioInternal instance
+    public FooInternal Foo { get; set; }
+}
+
+[InProcComponent]
+public class FooInternal
+{
+    ...
+
+    //Assign your component to your new VisualStudioInternalEx member
+    public FooInternal(VisualStudioInternalEx instance) : base(instance)
+    {
+        instance.Foo = this;
+    }
+}
+
+[InProcComponent]
+public class BarInternal
+{
+    ...
+
+    //Cast the base VisualStudioInternal instance to your custom type
+    protected new VisualStudioInternalEx Instance => base.Instance;
+
+    public void DoStuff()
+    {
+        //And access the new members and components that you added to it from inside of another component
+        Instance.Foo.Baz();
+
+        ...
+    }
 }
 ```
 
