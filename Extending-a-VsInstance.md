@@ -70,6 +70,9 @@ public class FooInternal : InProcComponent
 ```c#
 //Implement a custom VisualStudioInternal implementation that provides access to your component
 
+/*******************************************
+ * Implementation                          *
+ *******************************************/
 public class VsInstanceEx : VsInstance
 {
     ...
@@ -88,6 +91,9 @@ public class VisualStudioInternalEx : VisualStudioInternal
     public FooInternal Foo { get; set; }
 }
 
+/*******************************************
+ * Usage                                   *
+ *******************************************/
 [InProcComponent]
 public class FooInternal
 {
