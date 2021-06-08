@@ -154,7 +154,7 @@ class Solution : OutOfProcComponent<SolutionInternal>
 [InProcComponent]
 class SolutionInternal : InProcComponent
 {
-    public SolutionInternal Create() => new SolutionInternal();
+    public static SolutionInternal Create() => new SolutionInternal();
 
     public bool IsOpen() => GetDTE().Solution.IsOpen;
 }
