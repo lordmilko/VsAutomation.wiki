@@ -244,7 +244,7 @@ class CSharpVsInstance : VsInstance
 }
 ```
 
-The advantage of hardcoding the feature implementation is that you don't have to mess around with implementing a custom `VsInstanceBuilder* that incorporates the new functionality of your type. The downside of course is that, depending on your scenario, it could be useful to you to be able to replace your `CSharp` implementation by either you or the consumers of your product.
+The advantage of hardcoding the feature implementation is that you don't have to mess around with implementing a custom `VsInstanceBuilder*` that incorporates the new functionality of your type. The downside of course is that, depending on your scenario, it could be useful to you to be able to replace your `CSharp` implementation by either you or the consumers of your product.
 
 Once you have your `CSharpVsInstance` type, you can instruct the default `VsInstanceBuilder` to create an instance of a `CSharpVsInstance` instead of a `VsInstance` when new instances of Visual Studio are launched.
 
