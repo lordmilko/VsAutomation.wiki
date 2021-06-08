@@ -95,7 +95,7 @@ public class VisualStudioInternalEx : VisualStudioInternal
  * Usage                                   *
  *******************************************/
 [InProcComponent]
-public class FooInternal
+public class FooInternal : InProcComponent
 {
     ...
 
@@ -107,7 +107,7 @@ public class FooInternal
 }
 
 [InProcComponent]
-public class BarInternal
+public class BarInternal : InProcComponent
 {
     ...
 
