@@ -382,4 +382,6 @@ When developing VsAutomation extensions in Visual Studio, sometimes you may need
 var instance = VsInstanceProvider.Create(d => d.WithDebugger());
 ```
 
+Alternatively, you can also call the `AttachDebugger()` method of the `VsInstance` if you wish to attach the debugger manually after the instance has been created. The debugger can then similarly be detached via the `DetachDebugger()` method. Utilizing either of these two methods will automatically generate [compiler warnings](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/cs0618) in your code so you remember to remove them once everything is working.
+
 VsAutomation will only attach a debugger to the remote Visual Studio instance when it detects that the process that it is running under is *also* being debugged as well (i.e. if you simply *run* a unit test that utilized VsAutomation instead of debugging it, the debugger will not actually be attached). VsAutomation will automatically disconnect your Visual Studio instance from the remote Visual Studio instance when the `Close()` or `Dispose()` methods of the `VsInstance` object are called.
