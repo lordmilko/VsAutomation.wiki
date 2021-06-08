@@ -47,11 +47,11 @@ The `[InProcComponent]` attribute defines the name of the static method that wil
 
 ```c#
 [InProcComponent("CreateEx")]
-class SolutionEx : SolutionInternal
+class SolutionInternalEx : SolutionInternal
 {
-    public static SolutionEx CreateEx(VisualStudioInternal instance) => new SolutionEx(instance);
+    public static SolutionInternalEx CreateEx(VisualStudioInternal instance) => new SolutionInternalEx(instance);
 
-    protected SolutionEx(VisualStudioInternal instance) : base(instance)
+    protected SolutionInternalEx(VisualStudioInternal instance) : base(instance)
     {
     }
 }
