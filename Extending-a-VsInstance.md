@@ -85,7 +85,7 @@ public class VsInstanceEx : VsInstance
 [InProcComponent("CreateEx")]
 public class VisualStudioInternalEx : VisualStudioInternal
 {
-    public VisualStudioInternalEx CreateEx() => new VisualStudioInternalEx();
+    public static VisualStudioInternalEx CreateEx() => new VisualStudioInternalEx();
 
     //Add additional members to the VisualStudioInternal instance
     public FooInternal Foo { get; set; }
